@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model artifacts
+data/
+artifacts/
+models/
+*.pkl
+*.joblib
+*.cbm
+
+# Environment
+.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
