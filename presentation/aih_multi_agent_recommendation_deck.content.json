@@ -1,0 +1,140 @@
+{
+  "title": "AIH Community Project",
+  "subtitle": "Multi-Agent Banking Recommendation System",
+  "schema_version": "1.0.0",
+  "slides": [
+    {
+      "type": "title",
+      "title": "AIH Community Project",
+      "subtitle": "Multi-Agent Banking Recommendation System\nArchitecture Experiment and Real Project Plan"
+    },
+    {
+      "type": "agenda",
+      "title": "Agenda",
+      "items": [
+        "Problem statement and experiment goal",
+        "Dataset constraints and why they matter",
+        "Option 1 versus Option 2 architecture comparison",
+        "Prototype results and key findings",
+        "Recommended real project architecture",
+        "Implementation roadmap and next steps"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Problem We Are Solving",
+      "items": [
+        "Relationship Managers often rely on manual analysis or generic product suggestions",
+        "We want to recommend the right financial product to the right customer at the right time",
+        "The project goal is not only to build a system but to prove that ML plus LLM works better than LLM-only reasoning",
+        "Success means better relevance, stronger consistency, clearer explanations, and more useful RM action"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Dataset Context and Constraints",
+      "items": [
+        "Current experiment uses the bank transaction fraud dataset with 2512 transactions and 495 accounts",
+        "Allowed fields are transaction, channel, temporal, customer, and risk-signal fields listed in PROJECT.md",
+        "There are no true product labels in the source data",
+        "There are no merchant categories or predefined lifestyle segments",
+        "This means the system must use feature engineering and proxy targets rather than pretend supervised labels already exist"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Architecture Comparison",
+      "items": [
+        "Option 1 LLM-only: raw data is aggregated, then prompt-driven reasoning produces insights and recommendations",
+        "Option 1 advantage: fast to prototype and easy to demo",
+        "Option 1 weakness: no learning, lower consistency, high prompt sensitivity",
+        "Option 2 ML plus LLM: engineered features feed CatBoost, then a ranking layer selects products and the LLM explains the output",
+        "Option 2 advantage: measurable scoring, clearer ranking logic, and more stable behavior"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "What We Built in the Prototype",
+      "items": [
+        "Phase 1 baseline with schema-safe loading, account aggregation, prompt template, and heuristic recommendation engine",
+        "Phase 2 hybrid pipeline with feature engineering, proxy target design, CatBoost models, ranking logic, and explanation layer",
+        "Side-by-side Streamlit app so the team can inspect both approaches on the same customer account",
+        "Experiment report and reproducible local workflow for teammates"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "Prototype Findings",
+      "items": [
+        "Hybrid proxy models achieved strong holdout performance on the defined targets",
+        "High value customer proxy AUC-ROC reached 0.9879",
+        "High activity customer proxy AUC-ROC reached 0.9971",
+        "Credit worthiness proxy AUC-ROC reached 0.9836",
+        "Option 1 and Option 2 produced different top recommendations for 324 of 495 accounts"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "What These Results Mean",
+      "items": [
+        "The hybrid system is not simply rewording the baseline",
+        "It changes ranking behavior in a measurable and repeatable way",
+        "Option 1 still helps as a comparison baseline and for quick narrative reasoning",
+        "Option 2 is already a stronger architecture because it separates prediction, ranking, and explanation"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Recommended Real Project Architecture"
+    },
+    {
+      "type": "content",
+      "title": "Backend and Data Stack",
+      "items": [
+        "Use Python with FastAPI for the backend service layer",
+        "Use Pandas and NumPy for early-stage data processing and feature engineering",
+        "Use Postgres as the main database for customers, transactions, features, predictions, recommendations, and feedback",
+        "MongoDB can be optional later for prompt traces or unstructured agent logs",
+        "Core backend modules should separate API, data access, feature engineering, model serving, ranking, and LLM logic"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "ML, Recommendation, and Agent Design",
+      "items": [
+        "Primary model should be CatBoost because the data is structured and includes useful categorical features",
+        "Keep TabPFN, XGBoost, LightGBM, and Logistic Regression as comparison or fallback models",
+        "Recommendation design should remain hybrid: rule-based filtering plus ML prediction plus ranking",
+        "Agent roles should be functional components such as Spending Trend, Life Stage, Financial Capability, and Opportunity Detection",
+        "These agents should be decision modules, not separate chatbots"
+      ]
+    },
+    {
+      "type": "content",
+      "title": "LLM, Frontend, and Hosting Choices",
+      "items": [
+        "For the explanation layer, Groq with LLaMA or Mixtral is a practical early choice for speed and cost",
+        "Hugging Face and open models are a strong path if we want more control or local deployment",
+        "For the real dashboard, React plus Tailwind is the recommended frontend stack",
+        "Keep Streamlit for quick demos and internal experimentation",
+        "A simple deployment path is FastAPI on Render or Railway, Postgres on Supabase or Render, and frontend on Vercel"
+      ]
+    },
+    {
+      "type": "summary",
+      "title": "Recommended Build Order",
+      "items": [
+        "Step 1: stabilize the current experiment repo and lock product mapping assumptions",
+        "Step 2: build FastAPI services, Postgres schema, and model-scoring endpoints",
+        "Step 3: move the dashboard to React plus Tailwind when presentation needs become product needs",
+        "Step 4: add explainability, RM feedback capture, and later online learning features",
+        "Step 5: treat bandits and advanced recommendation learning as future work after feedback exists"
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Final Take",
+      "subtitle": "The real project should be a layered decision system\nML detects opportunity, ranking decides priority, LLM explains the result, and the dashboard helps the RM act with confidence."
+    }
+  ]
+}
